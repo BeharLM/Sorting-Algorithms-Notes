@@ -1,0 +1,62 @@
+Bubble Sort:
+  Algorithm uses a sliding window 2 characters long
+  If a > b, switch, else move to the next set of characters
+  Loops until no swaps are made
+  Best case scenario O(n), worst case O(n^2)
+
+while True:
+  swaps = 0
+  for index,number in enumerate(set):
+    if index + 1 != len(set):
+      if number > set[index+1]:
+        set[index], set[index+1] = set[index+1], set[index]
+        swaps += 1
+  if swaps == 0:  
+    break
+return set
+
+print(set)
+
+Insertion Sort:
+  Algorithm makes an empty list.  The smallest number in the old list is found through an O(n) search, then appended to the new list and removed from the old.  Process repeats until the old list is empty
+  Guaranteed O(n^2), two for loops iterating through entire list
+
+lst = []
+sortedlist = []
+for number in lst.copy():
+  smallest = min(lst)
+  sortedlist.append(smallest)
+  lst.remove(smallest)
+return sortedlist
+
+Merge Sort
+  Algorithm recursively breaks lists into sublists, sorts sublists, merges sublists
+  O(nlog(n) regardless of arrangement
+
+Odd-Even Sort
+  Bubble sorts every number with an even/odd index seperately, merges for a fully sorted list
+  Worst case - O(n^2)
+  Best case - O(n)
+
+Bogosort 
+  Randomly arranges all items in list until it's sorted
+  Best case - O(n)
+  Worst case - No limit 
+
+import random
+def shuffle(numbers):
+    newlist = []
+    temp = numbers[:]
+    while temp:
+        randindex = random.randint(0,len(temp)-1)
+        newlist.append(temp.pop(randindex))
+    return newlist
+def bogosort(numbers):
+    while True:
+        randlist = shuffle(numbers)
+        if randlist == sorted(numbers):
+            return randlist 
+            break
+ls = list(range(0,9))
+sortedlist = bogosort(ls)
+print(sortedlist)
